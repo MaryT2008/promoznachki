@@ -9,6 +9,7 @@ import re
 import tarfile
 from pathlib import Path
 from site_rules import allowed_path, REQUIRED_FILES
+from examples import render
 
 
 def build(root, output, revision, run_id):
@@ -22,6 +23,8 @@ def build(root, output, revision, run_id):
                 raise ValueError('Symlink in public files: ' + name)
             if path.is_file():
                 contents[name] = path.read_bytes()
+                if path.suffix == ".html":
+                    contents[name] = render(path.stem, contents[name].decode()).encode()
     if not REQUIRED_FILES <= contents.keys():
         raise ValueError('Required site files are missing')
     contents['deploy-version.json'] = (json.dumps({'revision': revision, 'run_id': run_id}, sort_keys=True) + '\n').encode()

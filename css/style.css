@@ -3884,3 +3884,8 @@ body.no-scroll { overflow: hidden; }
   .sticky-calc.is-visible ~ .basket-link { bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
+
+.run-example { padding-block: 24px; line-height: 1.55; }
+.run-example h2 { font-size: clamp(20px, 3vw, 28px); line-height: 1.25; }
+.run-example p { margin: 12px 0 0; max-width: 82ch; }
+.run-example a { text-decoration: underline; text-underline-offset: 3px; }
