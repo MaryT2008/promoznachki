@@ -63,6 +63,29 @@
     .pin-options h3{font-size:26px;margin:0 0 8px}
     .pin-options a{margin-top:auto;text-decoration:underline;text-underline-offset:4px;font-weight:700}
   </style>
+<style>
+#pin-studio{padding-block:40px;scroll-margin-top:90px}
+.pz-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(16px,4vw,48px);margin-top:24px}
+.pz-board{background:linear-gradient(145deg,#f3f5fa,#dfe6ef);border-radius:26px;padding:24px;display:grid;align-content:center;gap:20px;text-align:center;min-width:0}
+.pz-big canvas{width:min(90%,350px);border-radius:50%;box-shadow:0 16px 21px -9px #11193260,0 2px 3px #0003;cursor:grab;touch-action:none;display:block;margin:auto}
+.pz-board p,.pz-tools small,.pz-tools p{font-size:14px;line-height:1.45;color:#454d61}
+.pz-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#pin-studio button{font:inherit;cursor:pointer;border:1px solid #cfd6e2;border-radius:12px;padding:10px;background:white;color:#1c2335}
+#pin-studio button:disabled{opacity:.5;cursor:default}
+#pin-studio .pz-sizes button{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:12px;font-size:14px;padding:12px 4px;white-space:nowrap;min-width:0}
+#pin-studio button[aria-pressed=true]{border-color:#f55d37;box-shadow:inset 0 0 0 1px #f55d37}
+.pz-sizes canvas{border-radius:50%;box-shadow:0 3px 6px #0002}
+.pz-tools{display:grid;gap:12px;min-width:0;align-content:center}
+.pz-tools label{font-weight:600;display:block}
+.pz-tools input[type=range]{width:100%;display:block;accent-color:#ea5736;margin-top:8px}
+.pz-tools input[type=color],.pz-tools output{float:right}
+.pz-upload{position:relative;background:#202842;color:white;border-radius:14px;text-align:center;padding:15px;overflow:hidden}
+.pz-upload:focus-within{outline:3px solid #f76539}
+.pz-upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pz-row,.pz-colors{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+#pin-studio .pz-colors button{width:34px;height:34px;border-radius:50%}
+@media(max-width:760px){.pz-layout{grid-template-columns:100%}.pz-board{padding:14px}.pz-big canvas{width:min(65%,240px)}#pin-studio .pz-sizes button{font-size:12px}}
+</style>
 </head>
 <body id="top">
   <!-- Общие SVG-иконки -->
@@ -196,7 +219,7 @@
           </ul>
           <div class="about-hero-actions">
             <a class="btn" href="#calc">Рассчитать стоимость</a>
-            <a class="btn btn--ghost" href="#prices">Смотреть цены</a>
+            <a class="btn btn--ghost" href="#pin-studio">Примерить логотип</a> <a class="btn btn--ghost" href="#prices">Смотреть цены</a>
           </div>
         </div>
         <div class="pins-row">
@@ -259,6 +282,32 @@
       <a href="#calc">Рассчитать свой тираж</a></p>
     </section>
     <!-- /examples -->
+    <section class="container" id="pin-studio" aria-labelledby="studio-title">
+  <h2 class="section-title" id="studio-title">Примерьте логотип на значок</h2>
+  <div class="pz-layout">
+    <div class="pz-board">
+      <div class="pz-big"><canvas width="920" height="920" aria-label="Предпросмотр значка"></canvas></div>
+      <p>Передвигайте логотип пальцем или мышью</p>
+      <div class="pz-sizes" aria-label="Сравнение диаметров"></div>
+    </div>
+    <div class="pz-tools">
+      <label class="pz-upload">Загрузить логотип<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <small>PNG, JPG или WebP до 10 МБ. Для цветного фона лучше PNG с прозрачностью.</small>
+      <label>Цвет значка <input type="color" value="#ffffff"></label>
+      <div class="pz-colors"></div>
+      <label>Масштаб <output>100%</output><input type="range" min="10" max="240" value="100"></label>
+      <label>По горизонтали<input type="range" min="-48" max="48" value="0"></label>
+      <label>По вертикали<input type="range" min="-48" max="48" value="0"></label>
+      <div class="pz-row"><button type="button" data-reset>По центру и 100%</button><button type="button" data-clear>Удалить логотип</button></div>
+      <p role="status"></p>
+      <button type="button" data-save disabled>Скачать эскиз PNG</button>
+      <button type="button" data-copy disabled>Сохранить для заявки</button>
+      <small>Эскиз хранится в этой вкладке. В форме заказа нажмите «Прикрепить эскиз». Для печати приложите также исходный файл.</small>
+      <a class="btn" href="#calc" data-go>Рассчитать 56 мм →</a>
+    </div>
+  </div>
+</section>
+
     <section class="pp-calc" id="calc">
       <div class="container">
         <div class="calc-card">
@@ -885,5 +934,88 @@
   </script>
   <script src="js/calc-receipt.js?v=20261023g"></script>
   <script src="js/basket.js?v=6"></script>
+<script>
+(function(){
+  const root=document.getElementById('pin-studio');
+  const get=q=>root.querySelector(q);
+  const main=get('canvas'), color=get('[type=color]'), file=get('[type=file]');
+  const [zoom,x,y]=root.querySelectorAll('[type=range]');
+  const status=get('[role=status]'), save=get('[data-save]'), copy=get('[data-copy]');
+  let logo=null, size=56, drag=null, revision=0;
+  const key='pz-badge-draft-v1';
+  function paint(c,shine){
+    const g=c.getContext('2d'), n=c.width;
+    g.save(); g.clearRect(0,0,n,n); g.scale(n/1000,n/1000);
+    g.beginPath(); g.arc(500,500,499,0,Math.PI*2); g.clip();
+    g.fillStyle=color.value; g.fillRect(0,0,1000,1000);
+    g.save(); g.translate(500+10*x.value,500+10*y.value);
+    const k=zoom.value/100;
+    if(logo){
+      const f=680*k/Math.max(logo.width,logo.height), w=logo.width*f,h=logo.height*f;
+      g.drawImage(logo,-w/2,-h/2,w,h);
+    }else{
+      g.scale(k,k); g.fillStyle='#ff663e';g.beginPath();g.arc(0,-72,112,0,Math.PI*2);g.fill();
+      g.fillStyle='#24253d';g.font='bold 86px Arial';g.textAlign='center';g.fillText('ВАШ ЛОГОТИП',0,165);
+    }
+    g.restore();
+    if(shine){
+      const rim=g.createRadialGradient(500,500,0,500,500,500);
+      [[0,'#00000000'],[.82,'#00000000'],[.95,'#00000016'],[.99,'#00000048'],[1,'#ffffffaa']].forEach(a=>rim.addColorStop(...a));
+      g.fillStyle=rim;g.fillRect(0,0,1000,1000);
+      const light=g.createRadialGradient(306,104,10,306,104,445);
+      light.addColorStop(0,'#ffffff80');light.addColorStop(1,'#ffffff00');
+      g.fillStyle=light;g.fillRect(0,0,1000,1000);
+    }
+    g.restore();
+  }
+  const badges=[25,38,56,78].map(d=>{
+    const b=document.createElement('button'),c=document.createElement('canvas');
+    b.type='button';c.width=c.height=220;c.style.width=(100*d/78)+'%';
+    b.append(c,d+' мм');get('.pz-sizes').append(b);
+    b.onclick=()=>{document.querySelector('input[name="calc-size"][value="'+d+'"]').click();size=d;draw()};
+    return {b,c,d};
+  });
+  function draw(){
+    paint(main,true);badges.forEach(({b,c,d})=>{paint(c,true);b.setAttribute('aria-pressed',String(size===d))});
+    get('output').textContent=zoom.value+'%';get('[data-go]').textContent='Рассчитать '+size+' мм →';
+    save.disabled=copy.disabled=!logo;
+    status.textContent=logo?'Эскиз '+size+' мм. Проверьте, что края рисунка не обрезаны.':'Пример оформления. Загрузите своё изображение.';
+  }
+  ['#ffffff','#151b34','#ff663e','#fee38b','#c4e7df','#3074cf'].forEach(v=>{
+    const b=document.createElement('button');b.type='button';b.style.background=v;b.setAttribute('aria-label','Фон '+v);
+    b.onclick=()=>{color.value=v;draw()};get('.pz-colors').append(b);
+  });
+  function reset(){zoom.value=100;x.value=y.value=0;draw()}
+  get('[data-reset]').onclick=reset;
+  get('[data-clear]').onclick=()=>{revision++;logo=null;file.value='';try{sessionStorage.removeItem(key)}catch(e){}reset()};
+  [x,y,zoom,color].forEach(i=>i.oninput=draw);
+  file.onchange=async()=>{
+    const f=file.files[0];if(!f)return;
+    const id=++revision;file.value='';
+    if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10485760){status.textContent='Выберите PNG, JPG или WebP до 10 МБ.';return}
+    const url=URL.createObjectURL(f);
+    try{
+      const img=new Image();img.src=url;await img.decode();if(id!==revision)return;
+      if(img.width*img.height>40000000)throw Error();
+      logo=img;reset();
+    }catch(e){if(id===revision)status.textContent='Не удалось открыть изображение. Попробуйте уменьшить файл.'}
+    finally{URL.revokeObjectURL(url)}
+  };
+  main.onpointerdown=e=>{if(!logo)return;main.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,+x.value,+y.value]};
+  main.onpointermove=e=>{if(!drag||!main.hasPointerCapture(e.pointerId))return;
+    const k=100/main.getBoundingClientRect().width;x.value=drag[2]+(e.clientX-drag[0])*k;y.value=drag[3]+(e.clientY-drag[1])*k;draw()};
+  main.onlostpointercapture=()=>{drag=null};
+  save.onclick=()=>{const a=document.createElement('a');a.download='znachok-'+size+'mm.png';a.href=main.toDataURL();a.click()};
+  copy.onclick=()=>{
+    try{
+      sessionStorage.setItem(key,JSON.stringify({size,png:main.toDataURL()}));
+      status.textContent='Эскиз '+size+' мм сохранён. После изменений сохраните его заново. В форме заказа нажмите «Прикрепить эскиз».';
+    }catch(e){status.textContent='Скачайте PNG и приложите его к заявке вручную.'}
+  };
+  function sync(){size=Number(document.querySelector('input[name="calc-size"]:checked').value);draw()}
+  document.querySelectorAll('input[name="calc-size"]').forEach(r=>r.addEventListener('change',sync));
+  window.addEventListener('pageshow',sync);sync();
+})();
+</script>
 </body>
 </html>
