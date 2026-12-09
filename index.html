@@ -684,6 +684,33 @@
         renderFiles();
       }
 
+      function showBadgeDraft() {
+        var key = 'pz-badge-draft-v1';
+        try {
+          var draft = JSON.parse(sessionStorage.getItem(key));
+          if (!draft || ![25,38,56,78].includes(draft.size) || !/^data:image\/png;base64,/.test(draft.png)) return;
+          var panel = document.createElement('div'), pic = document.createElement('img');
+          panel.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0';
+          pic.src = draft.png; pic.width = 76; pic.height = 76; pic.alt = 'Эскиз значка';
+          var attach = document.createElement('button'), discard = document.createElement('button');
+          attach.type = discard.type = 'button';
+          attach.className = 'btn';
+          attach.textContent = 'Прикрепить эскиз ' + draft.size + ' мм';
+          discard.textContent = 'Удалить эскиз';
+          discard.style.cssText = 'color:inherit;text-decoration:underline;cursor:pointer';
+          function clearDraft(){ sessionStorage.removeItem(key); panel.remove(); }
+          discard.onclick = clearDraft;
+          attach.onclick = function(){
+            var bytes = Uint8Array.from(atob(draft.png.split(',')[1]), function(c){return c.charCodeAt(0)});
+            var design = new File([bytes], 'eskiz-znachok-' + draft.size + 'mm.png', {type:'image/png'});
+            addFiles([design]);
+            if (files.includes(design)) clearDraft();
+          };
+          panel.append(pic, attach, discard);
+          upload.insertAdjacentElement('beforebegin',panel);
+        } catch(e) {}
+      }
+      showBadgeDraft();
       fileInput.addEventListener('change', function () {
         var picked = Array.prototype.slice.call(fileInput.files);
         addFiles(picked);
