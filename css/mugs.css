@@ -50,3 +50,15 @@
 .mugs .mock .art[src$="mug-alpine.svg"]{width:46%;height:61%;top:56%}
 .mugs .models article:first-child .art[src$="mug-alpine.svg"]{width:42%;height:54%;top:53%}
 .mugs .models article:last-child .art{left:40.5%;top:59%}
+
+.mugs .mug-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 30px}
+.mugs .mug-guides a:not(.btn){display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto 1fr auto;column-gap:15px;row-gap:5px;padding:22px 18px;border:1px solid #efdfd3;border-radius:18px;background:#fffbf7;color:#27221f;text-decoration:none;transition:box-shadow .2s,border-color .2s}
+.mugs .mug-guides a:hover,.mugs .mug-guides a:focus-visible{border-color:var(--orange);box-shadow:0 6px 20px #873a0014}
+.mug-guides .guide-icon{grid-row:1/4;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;color:#c04c06;background:#ffe8d5}
+.mug-guides svg{width:26px;height:26px}
+.mug-guides strong{font:700 20px/1.2 var(--font-display)}
+.mug-guides .guide-desc{font-size:14px;color:#625b55}
+.mug-guides .guide-action{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:14px;font-weight:700;color:#ad4606}
+.mug-guides .guide-action svg{width:18px;height:18px}
+@media(min-width:861px) and (max-width:1080px){.mugs .mug-guides a:not(.btn){grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}.mug-guides .guide-icon{grid-row:auto;margin-bottom:8px}}
+@media(max-width:860px){.mugs .mug-guides{grid-template-columns:1fr;gap:12px}.mugs .mug-guides a:not(.btn){padding:16px;column-gap:12px}.mug-guides strong{font-size:18px}}
