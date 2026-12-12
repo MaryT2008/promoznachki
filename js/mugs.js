@@ -26,13 +26,14 @@
     cards[3].style.setProperty('--warm', heat.value + '%');
     cards[3].querySelector('.art').style.opacity = heat.value / 100;
   }
+  const sample = cards[0].querySelector('.art').getAttribute('src');
   function showLogo(data) {
     cards.forEach(card => {
       const logo = card.querySelector('.art');
-      if (data) logo.src = data;
-      else logo.removeAttribute('src');
-      logo.hidden = !data;
+      logo.src = data || sample;
+      logo.alt = data ? 'Ваш логотип' : 'Горный пейзаж на закате';
     });
+    file.parentElement.querySelector('span').textContent = data ? 'Заменить логотип' : 'Загрузить логотип';
     el('clearArt').hidden = !data;
   }
   el('clearArt').onclick = () => {
@@ -73,6 +74,8 @@
     const temperature = heat.value;
     try {
       await Promise.all(copies.map(async (card,i) => {
+        const art = card.querySelector('.art');
+        if (art.getAttribute('src') === sample) art.remove();
         const image = card.querySelector('.blank');
         await image.decode();
         const canvas = document.createElement('canvas');
@@ -84,7 +87,7 @@
         card.querySelector('h3 a').href = 'https://promoznachki.ru/' + card.querySelector('h3 a').getAttribute('href');
       }));
       const page = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>КП — Кружки с логотипом</title>
-      <style>body{max-width:800px;margin:3% auto;padding:10px;font:16px Georgia;color:#222}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{border:1px solid #ccc;padding:12px;text-align:center;break-inside:avoid}a{color:#943800}h3,p{margin:7px 0}.mock{width:205px;max-width:100%;margin:auto;position:relative;aspect-ratio:5/4}.blank{width:100%;height:100%;object-fit:contain}.art{position:absolute;width:37%;height:39%;left:38%;top:52%;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply}article:first-child .art{left:40%;width:32%}.mock i{position:absolute;inset:22% 33% 2% 14%;background:linear-gradient(90deg,#bbb,white 42%,#eee 80%,#bbb);border-radius:0 0 50% 50% / 0 0 13% 13%;mask-image:linear-gradient(to top,black var(--warm),transparent calc(var(--warm) + 10%));print-color-adjust:exact}strong,small{display:block}strong{font-size:21px}@media screen and (max-width:520px){section{grid-template-columns:1fr}}@media print{body{margin:0;font-size:13px}.mock{width:165px}}</style>
+      <style>body{max-width:800px;margin:3% auto;padding:10px;font:16px Georgia;color:#222}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{border:1px solid #ccc;padding:12px;text-align:center;break-inside:avoid}a{color:#943800}h3,p{margin:7px 0}.mock{width:205px;max-width:100%;margin:auto;position:relative;aspect-ratio:5/4}.blank{width:100%;height:100%;object-fit:contain}.art{position:absolute;width:37%;height:39%;left:39.5%;top:54%;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply}article:first-child .art{left:40%;width:32%}.mock i{position:absolute;inset:22% 33% 2% 14%;background:linear-gradient(90deg,#bbb,white 42%,#eee 80%,#bbb);border-radius:0 0 50% 50% / 0 0 13% 13%;mask-image:linear-gradient(to top,black var(--warm),transparent calc(var(--warm) + 10%));print-color-adjust:exact}strong,small{display:block}strong{font-size:21px}@media screen and (max-width:520px){section{grid-template-columns:1fr}}@media print{body{margin:0;font-size:13px}.mock{width:165px}}</style>
       <body>ПромоЗначки · ${new Date().toLocaleDateString('ru-RU')}<h2>Предварительное коммерческое предложение</h2>
       <p>Кружки с полноцветной печатью · ${options}</p><section>${copies.map(c=>c.outerHTML).join('')}</section>
       <p>Варианты рассчитаны отдельно. Примерка ориентировочная. Срок изготовления — 5–7 рабочих дней после оплаты и согласования макета. Доставка оплачивается отдельно. Не является публичной офертой.</p>

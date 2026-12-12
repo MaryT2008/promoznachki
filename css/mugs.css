@@ -15,7 +15,13 @@
 .mugs label{min-width:0}
 .mugs input[type=number],.mugs select{background:white;border:1px solid #ccc;padding:8px;border-radius:9px}
 .mugs input[type=number]{width:105px}
-.mugs input[type=file]{width:225px}
+.mugs .tools .upload-mark{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;max-width:100%;padding:10px 16px;border:1px solid #ef8a40;border-radius:22px;background:#fff;color:#9e4004;font-weight:700;cursor:pointer}
+.mugs .upload-mark:hover{background:#ffead8}
+.mugs .upload-mark:focus-within{outline:2px solid #0b637c;outline-offset:3px}
+.mugs .upload-mark input{position:absolute;width:1px;height:1px;opacity:0}
+.mugs #clearArt{font:inherit;color:#853600;text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+.mugs #compare [hidden]{display:none!important}
+.mugs #compare{scroll-margin-top:155px}
 .mugs button,.mugs summary{cursor:pointer}
 .mugs button[disabled]{opacity:.55;cursor:default}
 .mugs .notice,.mugs .download span{font-size:13px;font-weight:500;color:#535353}
@@ -25,7 +31,7 @@
 .mugs .mock{position:relative;aspect-ratio:5/4}
 .mugs .blank,.mugs .examples img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .mugs .examples img{position:static;height:145px}
-.mugs .art{position:absolute;width:37%;height:39%;left:38%;top:52%;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.mugs .art{position:absolute;width:37%;height:39%;left:39.5%;top:54%;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply}
 .mugs article:first-child .art{left:40%;width:32%}
 .mugs .mock i{position:absolute;inset:22% 33% 2% 14%;background:linear-gradient(90deg,#bbb,white 42%,#eee 80%,#bbb);border-radius:0 0 50% 50% / 0 0 13% 13%;mask-image:linear-gradient(to top,black var(--warm),transparent calc(var(--warm) + 10%))}
 .mugs .options{font-size:13px;min-height:40px;display:flex;align-items:center}
@@ -41,3 +47,6 @@
 @media(max-width:980px){.mugs .models,.mugs .examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.mugs .intro{flex-direction:column}.mugs .intro img{width:90%}.mugs .tools{align-items:flex-start;flex-direction:column}.mugs .btn{white-space:normal;text-align:center}.mugs th,.mugs td{padding:9px}.mugs .tools label{width:100%}}
 @media(max-width:540px){.mugs .models,.mugs .examples{grid-template-columns:1fr}.mugs .mock{width:80%;align-self:center}.mugs .options:empty{display:none}}
+.mugs .mock .art[src$="mug-alpine.svg"]{width:46%;height:61%;top:56%}
+.mugs .models article:first-child .art[src$="mug-alpine.svg"]{width:42%;height:54%;top:53%}
+.mugs .models article:last-child .art{left:40.5%;top:59%}
