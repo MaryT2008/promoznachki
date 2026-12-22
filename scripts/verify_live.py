@@ -50,6 +50,11 @@ def verify(base, directory):
     assert json.loads(fetch(base, 'send-request.php', 405))['success'] is False
     assert json.loads(fetch(base, 'send-request.php', 403, 'POST', data=b''))['success'] is False
     assert json.loads(fetch(base, 'send-request.php', 200, 'POST', headers={'Origin': 'https://promoznachki.ru', 'Content-Type': 'application/x-www-form-urlencoded'}, data=b'_honey=ci-check'))['success'] is True
+    # A real request without explicit consent must be rejected before mail or rate-limit handling.
+    for consent in (b'', b'&_consent=obsolete'):
+        payload = b'ci-consent-check=1' + consent
+        result = json.loads(fetch(base, 'send-request.php', 422, 'POST', headers={'Origin': 'https://promoznachki.ru', 'Content-Type': 'application/x-www-form-urlencoded'}, data=payload))
+        assert result['success'] is False and 'согласие' in result['message']
     fetch(base, '.user.ini', 403)
     fetch(base, 'ci-unexpected.php', 403)
     fetch(base, 'ci-missing-page', 404)

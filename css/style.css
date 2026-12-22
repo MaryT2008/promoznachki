@@ -3889,3 +3889,27 @@ body.no-scroll { overflow: hidden; }
 .run-example h2 { font-size: clamp(20px, 3vw, 28px); line-height: 1.25; }
 .run-example p { margin: 12px 0 0; max-width: 82ch; }
 .run-example a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Explicit form consent and optional analytics preferences */
+.request-consent { color: #44444c; text-align: left; font-size: 13px; line-height: 1.5; }
+.request-consent-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.request-consent-label input { width: 18px; height: 18px; flex: 0 0 18px; margin: 1px 0 0; accent-color: var(--orange-dark); }
+.request-consent-policy { margin: 4px 0 0 28px; }
+.request-consent a { text-decoration: underline; }
+.request-consent-error { margin: 4px 0 0 28px; color: #b42328; font-weight: 600; }
+.request-consent-error:empty { display: none; }
+.policy-layout--single { grid-template-columns: minmax(0, 1fr); }
+.privacy-settings-link { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.privacy-settings-link:hover { text-decoration: underline; }
+.privacy-banner { position: fixed; z-index: 1200; bottom: 20px; left: 20px; right: 20px; margin: 0 auto; max-width: 1050px; display: flex; align-items: center; gap: 20px; background: #fff; color: #232329; padding: 18px 22px; border: 1px solid #e4e4e8; border-radius: 14px; box-shadow: 0 5px 30px #0002; }
+.privacy-banner[hidden] { display: none; }
+.privacy-banner p { font-size: 13px; line-height: 1.5; margin: 5px 0 0; }
+.privacy-banner a { color: var(--orange-dark); text-decoration: underline; }
+.privacy-banner-actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.privacy-choice { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid #555; border-radius: 8px; padding: 10px 12px; cursor: pointer; background: #fff; color: #232329; }
+.privacy-choice:hover { background: #f3f3f4; }
+@media (max-width: 760px) {
+  .privacy-banner { left: 10px; right: 10px; bottom: 10px; padding: 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+  .privacy-banner-actions { flex-wrap: wrap; }
+  .privacy-choice { flex: 1 1 140px; }
+}

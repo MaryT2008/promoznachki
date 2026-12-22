@@ -21,34 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208">
+  <link rel="stylesheet" href="css/style.css?v=20261222">
   <script src="js/reveal.js?v=20261023" defer></script>
     <script type="application/ld+json" data-seo>
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://promoznachki.ru/"}, {"@type": "ListItem", "position": 2, "name": "Требования к макетам", "item": "https://promoznachki.ru/trebovaniya-k-maketam.html"}]}
     </script>
-  <!-- Yandex.Metrika counter -->
-  <script>
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    ym(113761709, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
-    // цель «lead» — заявка успешно отправлена (форма получает класс is-sent)
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('form').forEach(function (form) {
-        var sent = false;
-        function check() {
-          if (!sent && form.classList.contains('is-sent')) { sent = true; ym(113761709, 'reachGoal', 'lead'); }
-        }
-        check();
-        new MutationObserver(check).observe(form, { attributes: true, attributeFilter: ['class'] });
-      });
-    });
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/113761709" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-  <!-- /Yandex.Metrika counter -->
-  <script defer src="/js/referrals.js?v=1"></script>
+  <script defer src="/js/privacy-analytics.js?v=20261222"></script>
 </head>
 <body id="top">
   <!-- Общие SVG-иконки -->
@@ -288,6 +266,9 @@
             <li><a href="dostavka.html">Доставка</a></li>
             <li><a href="oplata.html">Оплата</a></li>
             <li><a href="politika-konfidencialnosti.html">Политика конфиденциальности</a></li>
+            <li><a href="/soglasie-na-obrabotku-personalnyh-dannyh-2026-12-22.html">Согласие на обработку данных</a></li>
+            <li><a href="/usloviya-zakaza.html">Условия заказа</a></li>
+            <li><button type="button" class="privacy-settings-link" data-privacy-settings>Настройки cookie</button></li>
           </ul>
         </nav>
 

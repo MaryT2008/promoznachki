@@ -12,6 +12,8 @@ const MAIL_TO = 'sales@promoznachki.ru';
 const MAIL_FROM = 'sales@promoznachki.ru';
 const FROM_NAME = 'ПромоЗначки';
 const SUBJECT_SALES = 'Новый запрос с сайта promoznachki.ru';
+const CONSENT_VERSION = '2026-12-22';
+const CONSENT_URL = 'https://promoznachki.ru/soglasie-na-obrabotku-personalnyh-dannyh-2026-12-22.html';
 const SUBJECT_CLIENT = 'Ваша заявка принята — ПромоЗначки';
 
 const MAX_FILES = 5;
@@ -105,6 +107,12 @@ if (!empty($_POST['_honey'])) {
     reply(200, true);
 }
 
+// Явное согласие обязательно и проверяется до обработки полей и вложений.
+if (($_POST['_consent'] ?? null) !== CONSENT_VERSION) {
+    reply(422, false, 'Подтвердите согласие на обработку персональных данных. Если страница открыта давно, обновите её.');
+}
+$consentReceivedAt = date(DATE_ATOM);
+
 // Ограничение частоты
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $rateDir = dirname(__DIR__, 2) . '/tmp-forms';
@@ -181,7 +189,11 @@ if (isset($_FILES['attachment']) && is_array($_FILES['attachment']['name'])) {
 }
 $fileNames = array_column($files, 'name');
 
-// Письмо в отдел продаж
+// Письмо в отдел продаж: серверная фиксация согласия в том же письме, что и заявка.
+$fields['Согласие на обработку ПДн'] = 'Подтверждено';
+$fields['Редакция согласия'] = CONSENT_VERSION;
+$fields['Документ согласия'] = CONSENT_URL;
+$fields['Дата и время получения согласия'] = $consentReceivedAt;
 $rows = '';
 $plain = '';
 foreach ($fields as $label => $value) {
