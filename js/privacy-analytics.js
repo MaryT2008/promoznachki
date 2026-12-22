@@ -35,7 +35,9 @@
   panel.className = 'privacy-banner';
   panel.setAttribute('aria-label', 'Настройки аналитики и cookie');
   panel.hidden = choice === 'allow' || choice === 'deny';
-  panel.innerHTML = '<div><strong>Файлы cookie и аналитика</strong><p>Для работы корзины и настроек используется локальное хранилище. С вашего разрешения подключим Яндекс Метрику для анализа посещений. Вы можете отказаться без ограничений. <a href="/politika-konfidencialnosti.html#p8">Подробнее</a>.</p></div><div class="privacy-banner-actions"><button type="button" class="privacy-choice privacy-deny">Только необходимые</button><button type="button" class="privacy-choice privacy-allow">Разрешить аналитику</button></div>';
+  panel.innerHTML = '<div><p style="margin:0">Мы используем файлы cookie для работы сайта. Нажимая «Принять», вы соглашаетесь на использование cookie сервиса Яндекс Метрика. Закрытие окна — без аналитики. Подробнее — в <a href="/politika-konfidencialnosti.html">политике конфиденциальности</a> и <a href="/politika-konfidencialnosti.html#p8">условиях использования cookie</a>.</p></div><div class="privacy-banner-actions" style="align-items:center"><button type="button" class="privacy-choice privacy-allow">Принять</button><button type="button" class="privacy-choice privacy-deny" aria-label="Закрыть без аналитики" title="Закрыть без аналитики" style="border:0;background:transparent;padding:4px 8px;flex:0 0 auto;font-size:22px;line-height:1">×</button></div>';
+  panel.style.maxWidth = '800px';
+  panel.style.marginLeft = '0';
   document.body.appendChild(panel);
   function setChoice(value) {
     var previous = choice;
